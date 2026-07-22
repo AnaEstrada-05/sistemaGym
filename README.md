@@ -1,59 +1,36 @@
-# GymBookingApp
+# Gym Booking App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
+Aplicación web desarrollada en Angular para la gestión y reserva de turnos en un gimnasio.
 
-## Development server
+## Instalación y ejecución
 
-To start a local development server, run:
+1. Clona el repositorio y accede al directorio del proyecto:
+   ```bash
+   git clone [https://github.com/AnaEstrada-05/sistemaGym.git](https://github.com/AnaEstrada-05/sistemaGym.git)
+   cd gym-booking-app
 
-```bash
+### Instala las dependencias:
+npm install
+
+### Ejecuta el servidor de desarrollo:
 ng serve
-```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Stack y Versiones
+#### Node.js: v18+ / v20+
+#### Angular CLI: v17+ (Standalone Components & Control Flow @if / @for)
+#### Estilos: SCSS puro (sin librerías externas)
 
-## Code scaffolding
+## Arquitectura y Decisiones de Diseño
+### Componentes:
+#### AppComponent: Maneja el layout global y el estado principal de la clase seleccionada mediante Signals.
+#### BookingListComponent: Renderiza las tarjetas de clases y gestiona los estados visuales (Loading, Error, Empty).
+#### BookingDetailComponent: Muestra la información detallada de la clase seleccionada y la acción de reserva simulada.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Comunicación entre componentes: Se implementó comunicación Padre-Hijo mediante @Input() y @Output(), priorizando la simplicidad y el flujo unidireccional de datos para este alcance.
 
-```bash
-ng generate component component-name
-```
+### Manejo de datos asíncronos: El BookingService simula un endpoint GET /bookings utilizando un Observable de RxJS con un retraso artificial (delay) para evidenciar de forma correcta el estado de carga (loading state).
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Decisiones y Alcance
+Se omitió el uso de librerías de UI (como Angular Material o Tailwind) cumpliendo estrictamente con la restricción de diseño mediante SCSS nativo.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+La acción de reserva decrementa los cupos de manera local y muestra un mensaje de éxito, simulando la persistencia en backend como solicitaba el enunciado.

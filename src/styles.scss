@@ -1,0 +1,25 @@
+:root {
+  --color-primary: #16a34a;
+  --color-primary-dark: #0f7a37;
+  --color-bg: #f7f8f7;
+  --color-card-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-muted: #7a7a7a;
+  --color-error: #d92d20;
+  --color-badge-bg: #eafaf0;
+  --radius: 16px;
+  --radius-pill: 999px;
+  --spacing: 1rem;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+}

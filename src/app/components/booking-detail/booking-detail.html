@@ -1,1 +1,27 @@
-<p>booking-detail works!</p>
+<div class="booking-detail">
+  <div class="detail-image-wrapper">
+    <img [src]="booking().imageUrl" [alt]="booking().className" class="detail-image" />
+
+    <button class="back-button" (click)="goBack()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Volver
+    </button>
+  </div>
+
+  <div class="detail-content">
+    <h2>{{ booking().className }}</h2>
+    <div class="detail-row"><span>Profesor</span><strong>{{ booking().instructor }}</strong></div>
+    <div class="detail-row"><span>Horario</span><strong>{{ booking().schedule }}</strong></div>
+    <div class="detail-row"><span>Cupos</span><strong>{{ booking().availableSpots }} disponibles</strong></div>
+
+    @if (!reserved) {
+      <button (click)="reserve()" [disabled]="booking().availableSpots === 0">
+        {{ booking().availableSpots === 0 ? 'Sin cupo disponible' : 'Reservar' }}
+      </button>
+    } @else {
+      <p class="confirmation">¡Reserva confirmada! ✅</p>
+    }
+  </div>
+</div>

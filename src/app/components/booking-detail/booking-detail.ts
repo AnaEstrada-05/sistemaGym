@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { Booking } from '../../models/booking';
 
 @Component({
   selector: 'app-booking-detail',
@@ -6,4 +7,17 @@ import { Component } from '@angular/core';
   templateUrl: './booking-detail.html',
   styleUrl: './booking-detail.scss',
 })
-export class BookingDetail {}
+export class BookingDetail {
+  booking = input.required<Booking>();
+  back = output<void>();
+
+  reserved = false;
+
+  reserve(): void {
+    this.reserved = true;
+  }
+
+  goBack(): void {
+    this.back.emit();
+  }
+}
